@@ -1,0 +1,14 @@
+# Data and secrets never go in Git
+*.csv
+.env
+.databrickscfg
+
+# Generated files
+.databricks/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+spark-warehouse/
+metastore_db/
+derby.log

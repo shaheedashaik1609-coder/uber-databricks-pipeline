@@ -1,0 +1,40 @@
+name: CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # CI: runs on every pull request and every push to main.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the test image
+        run: docker build -t uber-pipeline .
+      - name: Lint and test inside the container
+        run: docker run --rm uber-pipeline
+
+  # CD: runs only after tests pass, and only on main.
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: deploy-prod
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - name: Check the bundle
+        run: databricks bundle validate -t prod
+      - name: Deploy the job
+        run: databricks bundle deploy -t prod
+      - name: Run it once as a smoke test
+        run: databricks bundle run -t prod uber_pipeline

@@ -1,0 +1,7 @@
+.git
+.github
+.venv
+.databricks
+__pycache__
+*.csv
+notebooks
