@@ -8,7 +8,7 @@ A PySpark and Delta Lake pipeline on Databricks: one CSV goes through bronze, si
 | `src/uber_pipeline/` | The same logic as testable functions |
 | `jobs/` | Thin notebooks that read, call `src/`, write and check |
 | `tests/` | Unit tests for `src/` |
-| `databricks.yml`, `resources/` | The job as code, with `dev` and `prod` targets |
+| `databricks.yml`, `resources/` | The job as code, with `dev` and `prod` targets  |
 | `.github/workflows/` | Test on every pull request, deploy on merge to `main` |
 
 ## Test
